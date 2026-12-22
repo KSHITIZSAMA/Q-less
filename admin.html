@@ -7,12 +7,13 @@
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
   <link rel="stylesheet"
     href="https://fonts.googleapis.com/css2?family=DM+Sans:ital,wght@0,400;0,500;0,700;1,400&family=EB+Garamond:ital,wght@0,400;0,500;0,600;0,700;1,400&display=swap">
-  <link rel="stylesheet" href="styles.css">
+  <link rel="stylesheet" href="tokens.css">
+  <link rel="stylesheet" href="admin.css">
 </head>
 
 <body class="adm-body">
   <section id="login-view" class="adm-login-wrap">
-    <form id="lg" class="adm-login-card" onsubmit="login(event)">
+    <form id="lg" class="adm-login-card">
       <div class="adm-login-brand">
         <span class="lg"><i></i>QueueEase</span>
         <span class="adm-badge">Staff Portal</span>
@@ -31,17 +32,17 @@
       </label>
       <div class="adm-login-actions">
         <button type="submit" class="b1">Sign in to dashboard</button>
-        <button type="button" class="b2" onclick="fillDemo()">Fill demo login</button>
+        <button type="button" class="b2" data-action="fill-demo">Fill demo login</button>
       </div>
       <p class="mut adm-login-hint" id="lm">Demo credentials: admin@citycare.in / admin123</p>
-      <a class="adm-back-link" href="QueueEase%20%E2%80%93%20Virtual%20Queue%20Website.html">← Back to public site</a>
+      <a class="adm-back-link" href="index.html">← Back to public site</a>
     </form>
   </section>
 
   <div id="dash-view" class="adm-shell" hidden>
     <aside class="adm-side">
       <div class="adm-side-head">
-        <a class="lg" href="QueueEase%20%E2%80%93%20Virtual%20Queue%20Website.html"><i></i>QueueEase</a>
+        <a class="lg" href="index.html"><i></i>QueueEase</a>
         <small>CityCare Hospital · Admin</small>
       </div>
 
@@ -63,10 +64,11 @@
       </nav>
 
       <div class="adm-side-foot">
-        <button type="button" class="adm-side-btn" onclick="toggleTheme()" id="theme-btn">Switch theme</button>
-        <a class="adm-side-btn" href="QueueEase%20%E2%80%93%20Virtual%20Queue%20Website.html">Open public site ↗</a>
-        <button type="button" class="adm-side-btn" onclick="handleReset()">Reset demo queue</button>
-        <button type="button" class="adm-side-btn danger" onclick="logout()">Sign out</button>
+        <button type="button" class="adm-side-btn" data-action="toggle-theme" id="theme-btn">☾ Dark</button>
+        <a class="adm-side-btn" href="display.html">Open TV display ↗</a>
+        <a class="adm-side-btn" href="index.html">Open public site ↗</a>
+        <button type="button" class="adm-side-btn" data-action="reset-demo">Reset demo queue</button>
+        <button type="button" class="adm-side-btn danger" data-action="logout">Sign out</button>
       </div>
     </aside>
 
@@ -78,9 +80,9 @@
         </div>
         <div class="adm-top-actions">
           <span class="adm-clock" id="adm-clock">--:--</span>
-          <button type="button" class="b2" onclick="tog()" id="tb">Pause queue</button>
-          <button type="button" class="store adm-call-btn" onclick="next()">
-            <small>Advance line</small>
+          <button type="button" class="b2" data-action="toggle-queue" id="tb">Pause queue</button>
+          <button type="button" class="store adm-call-btn" data-action="call-next">
+            <small id="call-btn-sub">Advance line</small>
             Call next token
           </button>
         </div>
@@ -91,13 +93,20 @@
       <div class="adm-grid">
         <div class="col">
           <section class="card adm-serving">
+            <div class="adm-dept-tabs" id="console-dept-tabs" role="tablist" aria-label="Serving department counter">
+              <button type="button" class="adm-dept-tab active" data-action="set-console-dept" data-dept="all">All Counters</button>
+              <button type="button" class="adm-dept-tab" data-action="set-console-dept" data-dept="General OPD">General OPD · C1</button>
+              <button type="button" class="adm-dept-tab" data-action="set-console-dept" data-dept="Cardiology">Cardiology · C2</button>
+              <button type="button" class="adm-dept-tab" data-action="set-console-dept" data-dept="Pediatrics">Pediatrics · C3</button>
+            </div>
+
             <div class="adm-serving-head">
               <div>
-                <span class="adm-serving-label">Now serving</span>
-                <div class="adm-serving-token" id="nw-token">–</div>
+                <span class="adm-serving-label" id="nw-label">Now serving</span>
+                <div class="adm-serving-token" id="nw-token" aria-live="polite">–</div>
                 <div class="adm-serving-meta">
                   <strong id="nw-name">Nobody in service</strong>
-                  <span class="adm-dept-pill" id="nw-dept" hidden></span>
+                  <span class="dept-pill" id="nw-dept" hidden></span>
                 </div>
               </div>
               <div class="adm-timers">
@@ -113,9 +122,9 @@
             </div>
 
             <div class="row adm-serving-actions">
-              <button type="button" class="store adm-call-btn" onclick="next()">Call next</button>
-              <button type="button" class="b2 adm-ghost-btn" onclick="noShowCurrent()">Mark no-show</button>
-              <button type="button" class="b2 adm-ghost-btn" onclick="undo()">Undo</button>
+              <button type="button" class="store adm-call-btn" data-action="call-next">Call next</button>
+              <button type="button" class="b2 adm-ghost-btn" data-action="noshow-current">Mark no-show</button>
+              <button type="button" class="b2 adm-ghost-btn" data-action="undo">Undo</button>
             </div>
 
             <div class="row adm-config-row" id="cf"></div>
@@ -127,14 +136,13 @@
                 <h3>Waiting queue</h3>
                 <p class="mut adm-sub" id="wl-summary">0 people waiting</p>
               </div>
-              <input class="ai adm-search" id="q-search" type="search" placeholder="Search name or #token..."
-                oninput="setFilter({ query: this.value })">
+              <input class="ai adm-search" id="q-search" type="search" placeholder="Search name or #token...">
             </div>
             <div class="adm-chips" id="dept-chips">
-              <button type="button" class="adm-chip active" onclick="setFilter({ dept: 'all' })">All</button>
-              <button type="button" class="adm-chip" onclick="setFilter({ dept: 'General OPD' })">General OPD</button>
-              <button type="button" class="adm-chip" onclick="setFilter({ dept: 'Cardiology' })">Cardiology</button>
-              <button type="button" class="adm-chip" onclick="setFilter({ dept: 'Pediatrics' })">Pediatrics</button>
+              <button type="button" class="adm-chip active" data-action="filter-dept" data-dept="all">All</button>
+              <button type="button" class="adm-chip" data-action="filter-dept" data-dept="General OPD">General OPD</button>
+              <button type="button" class="adm-chip" data-action="filter-dept" data-dept="Cardiology">Cardiology</button>
+              <button type="button" class="adm-chip" data-action="filter-dept" data-dept="Pediatrics">Pediatrics</button>
             </div>
             <div id="wl"></div>
           </section>
@@ -143,7 +151,7 @@
         <div class="col">
           <section class="card" id="sec-walkin">
             <h3>Add walk-in patient</h3>
-            <form class="adm-stack" onsubmit="walk(event)">
+            <form class="adm-stack" id="walkin-form">
               <input class="ai" id="wn" placeholder="Full name and phone (e.g. Meera R. · 98xxx)" required>
               <div class="row" style="margin:0">
                 <select id="wd" aria-label="Walk-in department" style="flex:1">
@@ -162,19 +170,22 @@
 
           <section class="card" id="sec-bcast">
             <h3>Broadcast to the queue</h3>
-            <form class="adm-stack" onsubmit="bcast(event)">
+            <form class="adm-stack" id="bcast-form">
               <div class="row" style="margin:0">
                 <input class="ai" id="bx" placeholder="Doctor is running 20 minutes late" style="flex:1">
                 <button type="submit" class="b1">Send</button>
               </div>
               <div class="adm-presets">
-                <button type="button" class="adm-preset" onclick="usePreset('Doctor is running 15 minutes late.')">+15 min delay</button>
-                <button type="button" class="adm-preset" onclick="usePreset('Counter 2 is now open.')">Counter 2 open</button>
-                <button type="button" class="adm-preset" onclick="usePreset('Short break — resuming in 10 minutes.')">10 min break</button>
+                <button type="button" class="adm-preset" data-action="preset-bc"
+                  data-text="Doctor is running 15 minutes late.">+15 min delay</button>
+                <button type="button" class="adm-preset" data-action="preset-bc"
+                  data-text="Counter 2 is now open.">Counter 2 open</button>
+                <button type="button" class="adm-preset" data-action="preset-bc"
+                  data-text="Short break — resuming in 10 minutes.">10 min break</button>
               </div>
               <div class="adm-active-bc" id="bc-active" hidden>
                 <span id="bc-text"></span>
-                <button type="button" class="adm-clear-btn" onclick="clearBroadcast()">Clear</button>
+                <button type="button" class="adm-clear-btn" data-action="clear-bc">Clear</button>
               </div>
             </form>
           </section>
@@ -190,7 +201,7 @@
           <section class="card" id="sec-log">
             <div class="adm-card-head">
               <h3>Audit log</h3>
-              <button type="button" class="adm-clear-btn" onclick="clearAuditLog()">Clear</button>
+              <button type="button" class="adm-clear-btn" data-action="clear-log">Clear</button>
             </div>
             <div class="lgx" id="lgs"></div>
           </section>
@@ -199,7 +210,7 @@
     </main>
   </div>
 
-  <div class="tg" id="tg" hidden></div>
+  <div class="tg" id="tg" aria-live="polite" hidden></div>
 
   <script src="store.js"></script>
   <script src="admin.js"></script>

@@ -1,0 +1,178 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="utf-8">
+  <title>QueueEase – Wait anywhere, arrive when it’s your turn</title>
+  <meta name="claude:search"
+    content="QueueEase is a virtual queue website for stores and hospitals. Visitors try a replica of the phone app (join a queue, watch live position, get alerts) and staff log in to an admin dashboard to call next, reorder, add walk-ins, broadcast and view an audit log. Looks like a ticket-dispenser display board in dusty purple, charcoal and gold.">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <link rel="stylesheet"
+    href="https://fonts.googleapis.com/css2?family=DM+Sans:ital,wght@0,400;0,500;0,700;1,400&family=EB+Garamond:ital,wght@0,400;0,500;0,600;0,700;1,400&display=swap">
+  <link rel="stylesheet" href="tokens.css">
+  <link rel="stylesheet" href="site.css">
+</head>
+
+<body>
+  <nav>
+    <a class="lg" href="#top"><i></i>QueueEase</a>
+    <a href="#try" data-i18n="nav_try">Try the app</a>
+    <a href="#feat" data-i18n="nav_feat">Features</a>
+    <a href="display.html" data-i18n="nav_display">TV Display</a>
+    <a href="#staff" data-i18n="nav_staff">For staff</a>
+    <div class="nav-tools">
+      <button type="button" class="util-btn" data-lang-btn data-action="toggle-lang">हिन्दी</button>
+      <button type="button" class="util-btn" id="site-theme-btn" data-action="toggle-theme">☾ Dark</button>
+      <a class="b2 btn-link" href="admin.html" data-i18n="nav_admin">Admin login</a>
+    </div>
+  </nav>
+
+  <header id="top" class="sec hero">
+    <div>
+      <h1 data-i18n="hero_title">Wait anywhere. Arrive when it’s your turn.</h1>
+      <p data-i18n="hero_sub">Join the line from your phone, watch your place move in real time, and get an alert before
+        you’re called. Built for stores and hospitals.</p>
+      <div class="cta">
+        <button type="button" class="store" data-action="store-toast" data-msg="Google Play link goes here at launch">
+          <small data-i18n="get_on">Get it on</small>Google Play
+        </button>
+        <button type="button" class="store" data-action="store-toast" data-msg="App Store link goes here at launch">
+          <small data-i18n="dl_on">Download on the</small>App Store
+        </button>
+      </div>
+      <div class="hero-links">
+        <a href="#try" class="mut" data-i18n="hero_try_link">Or try it right here in your browser</a>
+        <a href="display.html" style="color:var(--ac)" data-i18n="hero_tv_link">Open waiting-room TV board ↗</a>
+      </div>
+    </div>
+    <div class="board">
+      <span class="live" data-i18n="now_serving_live">Now serving, live</span>
+      <div class="num" id="hb" aria-live="polite">12</div>
+      <div class="tkt">
+        <div><small data-i18n="your_token">Your token</small><b>17</b></div>
+        <div><small data-i18n="people_ahead">People ahead</small><b id="ha">4</b></div>
+        <div><small data-i18n="est_wait">Estimated wait</small><b id="he">~20 min</b></div>
+      </div>
+    </div>
+  </header>
+
+  <section class="sec" id="how">
+    <h2 data-i18n="how_title">Three steps, no standing around</h2>
+    <p class="mut" data-i18n="how_sub">The same flow you get in the app.</p>
+    <div class="steps">
+      <div>
+        <b>1</b>
+        <h3 data-i18n="step1_title">Scan or search</h3>
+        <p class="mut" data-i18n="step1_desc">Scan the QR at the entrance or find the store or hospital by name.</p>
+      </div>
+      <div>
+        <b>2</b>
+        <h3 data-i18n="step2_title">Get your token</h3>
+        <p class="mut" data-i18n="step2_desc">Pick a department or doctor, then see your number and estimated wait.</p>
+      </div>
+      <div>
+        <b>3</b>
+        <h3 data-i18n="step3_title">Walk in when called</h3>
+        <p class="mut" data-i18n="step3_desc">We alert you at 3, 2 and 1 ahead, then when it’s your turn.</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="sec try" id="try">
+    <div>
+      <h2 data-i18n="try_title">Try the app. It’s live.</h2>
+      <p class="mut" style="max-width:30em" data-i18n="try_desc">This phone is a working replica of the user app. Enter
+        your name, pick a department, and join the queue—then call next or open the admin dashboard.</p>
+      <div class="sim-controls">
+        <select id="sim-dept" aria-label="Department to advance">
+          <option value="all">Next overall</option>
+          <option value="General OPD">General OPD (Counter 1)</option>
+          <option value="Cardiology">Cardiology (Counter 2)</option>
+          <option value="Pediatrics">Pediatrics (Counter 3)</option>
+        </select>
+        <button type="button" class="b1" data-action="sim-next" data-i18n="sim_btn">Simulate staff: call next</button>
+      </div>
+      <p class="mut" style="max-width:30em">
+        <span data-i18n="try_admin_note">Staff can run the real thing from the</span>
+        <a href="admin.html" style="color:var(--ac);font-weight:700" data-i18n="try_admin_link">admin dashboard</a>
+        <span data-i18n="try_admin_tail">or preview the</span>
+        <a href="display.html" style="color:var(--ac);font-weight:700" data-i18n="try_tv_link">waiting-room TV board</a>.
+      </p>
+    </div>
+    <div class="phone">
+      <div class="push" id="push" aria-live="polite" hidden></div>
+      <div id="uv" aria-live="polite" style="display:contents"></div>
+    </div>
+  </section>
+
+  <section class="sec" id="feat">
+    <h2 data-i18n="feat_title">Everything you need while you wait</h2>
+    <div class="feat">
+      <div>
+        <h3 data-i18n="feat1_title">Live position</h3>
+        <p data-i18n="feat1_desc">See who’s being served, your number and how many people are ahead, updated as it
+          happens.</p>
+      </div>
+      <div>
+        <h3 data-i18n="feat2_title">Honest wait times</h3>
+        <p data-i18n="feat2_desc">Estimates come from how fast the line is actually moving, and are labelled as
+          estimates.</p>
+      </div>
+      <div>
+        <h3 data-i18n="feat3_title">Alerts before your turn</h3>
+        <p data-i18n="feat3_desc">Push notifications at 3, 2 and 1 ahead, with chime and browser alerts so you never
+          miss it.</p>
+      </div>
+      <div>
+        <h3 data-i18n="feat4_title">Message the desk</h3>
+        <p data-i18n="feat4_desc">Running late? Send “I’m 10 minutes away” or a custom note straight from your queue
+          entry.</p>
+      </div>
+      <div>
+        <h3 data-i18n="feat5_title">QR join, no sign-up wall</h3>
+        <p data-i18n="feat5_desc">Scan a department QR at the entrance and your department is pre-selected instantly.
+        </p>
+      </div>
+      <div>
+        <h3 data-i18n="feat6_title">Made for everyone</h3>
+        <p data-i18n="feat6_desc">Large text, high contrast and English with Hindi, so elderly patients can use it too.
+        </p>
+      </div>
+    </div>
+  </section>
+
+  <div class="dl">
+    <h2 data-i18n="dl_title">Take the line with you</h2>
+    <p data-i18n="dl_sub">Download the app and never stand in a queue again.</p>
+    <div class="cta">
+      <button type="button" class="store" data-action="store-toast" data-msg="Google Play link goes here at launch">
+        <small data-i18n="get_on">Get it on</small>Google Play
+      </button>
+      <button type="button" class="store" data-action="store-toast" data-msg="App Store link goes here at launch">
+        <small data-i18n="dl_on">Download on the</small>App Store
+      </button>
+    </div>
+  </div>
+
+  <section class="sec staff" id="staff">
+    <div style="max-width:34em">
+      <h2 data-i18n="staff_title">Running a store or hospital?</h2>
+      <p class="mut" data-i18n="staff_desc">Call next per department, reorder, set priority for emergencies, add
+        walk-ins, pause the queue, time each token, broadcast delays and review the audit log.</p>
+    </div>
+    <div class="staff-actions">
+      <a class="b2 btn-link" href="display.html" data-i18n="open_tv_btn">Open TV display</a>
+      <a class="b1 btn-link" href="admin.html" data-i18n="open_admin_btn">Open admin dashboard</a>
+    </div>
+  </section>
+
+  <footer data-i18n="footer_note">QueueEase · Demo website. Queue data syncs live across tabs in this browser.</footer>
+
+  <div class="tg" id="tg" aria-live="polite" hidden></div>
+
+  <script src="store.js"></script>
+  <script src="i18n.js"></script>
+  <script src="script.js"></script>
+</body>
+
+</html>

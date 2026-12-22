@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="utf-8">
+  <title>QueueEase Display – CityCare Hospital Waiting Room</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <link rel="stylesheet"
+    href="https://fonts.googleapis.com/css2?family=DM+Sans:ital,wght@0,400;0,500;0,700;1,400&family=EB+Garamond:ital,wght@0,400;0,500;0,600;0,700;1,400&display=swap">
+  <link rel="stylesheet" href="tokens.css">
+  <link rel="stylesheet" href="display.css">
+</head>
+
+<body class="dsp-body">
+  <header class="dsp-head">
+    <div class="dsp-brand">
+      <a class="lg" href="index.html"><i></i>QueueEase</a>
+      <div>
+        <span class="dsp-subtitle" data-i18n="display_sub">Waiting-Room Live Board</span>
+      </div>
+    </div>
+
+    <div class="dsp-controls">
+      <span class="dsp-pill" id="dsp-status">Open</span>
+      <span class="dsp-clock" id="dsp-clock">--:--</span>
+      <button type="button" class="dsp-btn" id="chime-btn" data-action="toggle-chime">🔇 Chime Off</button>
+      <button type="button" class="dsp-btn" data-lang-btn data-action="toggle-lang">हिन्दी</button>
+      <button type="button" class="dsp-btn" data-action="fullscreen">Fullscreen</button>
+      <a class="dsp-btn" href="admin.html">Admin</a>
+      <a class="dsp-btn" href="index.html">Public site</a>
+    </div>
+  </header>
+
+  <div class="dsp-ticker" id="dsp-ticker" aria-live="polite" hidden></div>
+
+  <main class="dsp-grid" id="dsp-grid" aria-live="polite"></main>
+
+  <footer class="dsp-foot">
+    <span>CityCare Hospital · Synced live across browser tabs</span>
+    <span id="dsp-summary">0 waiting</span>
+  </footer>
+
+  <script src="store.js"></script>
+  <script src="i18n.js"></script>
+  <script src="display.js"></script>
+</body>
+
+</html>
